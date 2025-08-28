@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Global tokens (CSS vars) for custom use */
+:root{
+  --parchment: #F8F1E4;
+  --granthRed: #B22222;
+  --granthBrown: #3B2F2F;
+  --granthGold: #C2A14D;
+}
+
+html, body, #root { height: 100%; }
+
+body{
+  font-family: 'Noto Serif Devanagari', serif;
+  color: var(--granthBrown);
+  background-image:
+    url('/images/watermark.svg'),
+    url('/images/parchment.jpg');
+  background-size: 600px auto, cover;
+  background-repeat: repeat, no-repeat;
+  background-attachment: fixed, fixed;
+  background-color: var(--parchment);
+}
+/* Typewriter specific styles */
+.typewriter-wrapper {
+  display: inline-block;
+}
+
+.typewriter-cursor {
+  color: #DC2626; /* granthRed color */
+  font-weight: bold;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Fade in up animation */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+/* Animation delays */
+.animation-delay-500 {
+  animation-delay: 0.5s;
+}
+
+.animation-delay-1000 {
+  animation-delay: 1s;
+}
+
+.animation-delay-1500 {
+  animation-delay: 1.5s;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-2500 {
+  animation-delay: 2.5s;
+}
+
+.animation-delay-3000 {
+  animation-delay: 3s;
+}
+
+/* Aging/Ancient text effect on hover */
+.typewriter-wrapper:hover {
+  text-shadow: 
+    2px 2px 4px rgba(139, 69, 19, 0.3),
+    0 0 10px rgba(255, 215, 0, 0.2);
+  filter: sepia(0.3) contrast(1.1);
+  transition: all 0.3s ease;
+}
+
+/* Glowing effect for mystical feel */
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 
+      0 0 5px rgba(220, 38, 38, 0.5),
+      0 0 10px rgba(220, 38, 38, 0.3),
+      0 0 15px rgba(220, 38, 38, 0.2);
+  }
+  50% {
+    text-shadow: 
+      0 0 10px rgba(220, 38, 38, 0.8),
+      0 0 20px rgba(220, 38, 38, 0.5),
+      0 0 25px rgba(220, 38, 38, 0.3);
+  }
+}
+
+.typewriter-wrapper {
+  animation: glow 3s ease-in-out infinite alternate;
+}
